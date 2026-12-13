@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Weathered Word-Hoard</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2c221e">
+<style>
+:root{--gold:#d4af5a;--tx:#e8dcc0;--mut:#9c8f73;--l1:#d9a93a;--l2:#5fb28c;--l3:#c8475f}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;padding:0 14px 48px;background:radial-gradient(ellipse at 50% 0,#211a10,#0b0a0d 65%) fixed;color:var(--tx);font:17px/1.55 Georgia,'Palatino Linotype',serif}
+header{text-align:center;padding:28px 0 8px;max-width:960px;margin:auto}
+h1{margin:0;font-size:clamp(26px,6vw,42px);color:var(--gold);letter-spacing:.04em;text-shadow:0 0 18px #d4af5a44}
+h2,h3{color:var(--gold);font-weight:normal}
+header p,.mut{color:var(--mut);font-style:italic}
+header p{margin:6px 0 14px}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#1a160f;border:1px solid #5a4a28;border-radius:3px;padding:7px 12px;color:var(--gold)}
+button:hover,button.on{background:var(--gold);color:#120e08}
+main{max-width:960px;margin:14px auto}
+input,select,textarea{width:100%;background:#120f0a;border:1px solid #5a4a28;border-radius:3px;padding:10px;color:var(--tx);margin:4px 0}
+textarea{min-height:170px;resize:vertical}
+#cats,.bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;align-items:center}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:linear-gradient(#1b160e,#120f0a);border:1px solid #4a3c20;border-top:2px solid var(--gold);border-radius:4px;padding:12px 14px;position:relative}
+.card h3{margin:0;font-size:22px}
+.ipa{color:var(--mut);font-size:14px}
+.tags span{display:inline-block;font-size:12px;border:1px solid #5a4a28;border-radius:10px;padding:0 8px;margin:4px 4px 4px 0;color:#bda96f}
+.card p{margin:4px 0}
+.card small{display:block;color:var(--mut)}
+.card em{display:block;margin-top:6px;color:#cfc3a3;border-left:2px solid #5a4a28;padding-left:8px}
+.del{position:absolute;right:8px;top:8px;padding:0 7px}
+details{margin:16px 0;border:1px solid #4a3c20;border-radius:4px;padding:10px 14px;background:#120f0a}
+summary{cursor:pointer;color:var(--gold)}
+.tout{background:#120f0a;border:1px solid #4a3c20;border-radius:4px;padding:6px 16px;font-size:19px;min-height:50px}
+.leg span{display:inline-block;margin:0 8px 6px 0;padding:2px 10px;border-left:4px solid;font-size:13px}
+.gp{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px dashed #4a3c20}
+.gc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 9px;min-width:70px;border:1px solid;border-bottom-width:3px}
+.gc b{font-size:18px;font-weight:normal}
+.gc i{font-size:12px;color:var(--mut)}
+.gc u{text-decoration:none;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.lx{cursor:pointer}.lx:hover{filter:brightness(1.5)}
+.l1{border-color:var(--l1);background:#d9a93a18;color:#f0cf7a}.l1 u{color:var(--l1)}
+.l2{border-color:var(--l2);background:#5fb28c18;color:#9fe0c0}.l2 u{color:var(--l2)}
+.l3{border-color:var(--l3);background:#c8475f1c;color:#f08a9d}.l3 u{color:var(--l3)}
+.rule{border-left:4px solid;padding:8px 14px;margin:10px 0;background:#120f0a}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--gold);background:#120f0a;font-style:italic}
+#modal{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.mbox{max-width:440px;width:100%;position:relative}
+#mx{position:absolute;right:6px;top:6px;z-index:2}
+.card.big{font-size:18px}
+
+/* ===== Solemn Word of the Day ===== */
+details.votd{position:relative;margin:4px 4px 22px;padding:0;border:1px solid var(--gold);border-radius:3px;background:radial-gradient(ellipse at 50% 0,#2b2110 0,#17120a 52%,#0d0a07 100%);box-shadow:0 0 0 3px #0b0a0d,0 0 0 4px #7a6230,0 0 30px #d4af5a26,inset 0 0 46px #000a}
+.votd::before{content:"";position:absolute;inset:5px;border:1px solid #d4af5a55;pointer-events:none}
+.votd summary{position:relative;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;padding:14px 44px;text-align:center}
+.votd summary::-webkit-details-marker{display:none}
+.votd summary::before,.votd summary::after{content:"❖";position:absolute;top:8px;font-size:14px;color:var(--gold);opacity:.85;line-height:1}
+.votd summary::before{left:11px}
+.votd summary::after{right:11px}
+.vtitle{font-size:14px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);text-shadow:0 0 12px #d4af5a55}
+.vtitle::before{content:"✠ "}
+.vtitle::after{content:" ✠"}
+.peek{color:#f3d88a;font-style:italic;font-size:17px}
+.peek:not(:empty)::before{content:"— "}
+.votd[open] .peek{display:none}
+.chev{position:absolute;right:30px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:13px;transition:transform .25s}
+.votd[open] .chev{transform:translateY(-50%) rotate(90deg)}
+.vbody{padding:4px 24px 20px;text-align:center}
+.vbody::before,.vbody::after{content:"❖";position:absolute;bottom:8px;font-size:14px;color:var(--gold);opacity:.85;line-height:1;pointer-events:none}
+.vbody::before{left:11px}
+.vbody::after{right:11px}
+.vin{animation:vfade .45s ease both}
+@keyframes vfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vin{animation:none}.chev{transition:none}}
+.vkick{margin:0 0 8px;color:var(--mut);font-style:italic;font-size:15px}
+.vlab{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--mut)}
+.vexl{margin-top:14px;text-align:left}
+.vword{margin:2px 0 0;font-size:clamp(34px,9vw,58px);line-height:1.1;letter-spacing:.03em;color:#f3d88a;text-shadow:0 0 22px #d4af5a77,0 2px 0 #000;word-break:break-word}
+.vdiv{display:flex;align-items:center;gap:10px;max-width:360px;margin:10px auto;color:var(--gold)}
+.vdiv::before,.vdiv::after{content:"";flex:1;height:1px}
+.vdiv::before{background:linear-gradient(90deg,transparent,#d4af5aaa)}
+.vdiv::after{background:linear-gradient(270deg,transparent,#d4af5aaa)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0;text-align:center}
+.vgrid>div{border:1px solid #4a3c20;background:#0f0c08aa;padding:8px 10px;border-radius:3px}
+.vgrid dt{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--mut)}
+.vgrid dd{margin:3px 0 0;color:var(--tx)}
+.vgrid dd.vipa{color:#cfc3a3;font-size:18px}
+.vlin{margin:6px 0 0;color:var(--mut);font-size:14px;font-style:italic}
+.vex{margin:6px 0;padding:12px 16px;border-left:3px solid var(--gold);background:#0f0c08;font-size:20px;font-style:italic;line-height:1.55;text-align:left}
+.vex::before{content:"“";color:var(--gold)}
+.vex::after{content:"”";color:var(--gold)}
+.vex span{border-bottom:1px dotted currentColor}
+.vl1{color:#f0cf7a}.vl2{color:#9fe0c0}.vl3{color:#f08a9d}
+.vex .vk{font-weight:bold;font-style:normal;border-bottom:2px solid currentColor;text-shadow:0 0 10px currentColor}
+.votd .leg{text-align:center;margin-top:8px}
+.vact{justify-content:center;margin:12px 0 0}
+.gc.flare{box-shadow:0 0 0 2px var(--gold),0 0 16px #d4af5acc}
+
+/* ===== Solemn Audio Pronunciation & Complete Lexicon Backup ===== */
+.spk{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:28px;height:26px;padding:0 7px;margin:0 0 0 8px;font-size:13px;line-height:1;vertical-align:middle;background:transparent;border:1px solid #5a4a28;border-radius:13px;color:var(--mut);opacity:.8;transition:opacity .2s,background .2s,color .2s,box-shadow .2s}
+.spk:hover,.spk:focus-visible{opacity:1;background:#d4af5a22;color:var(--gold)}
+.spk.lbl{padding:0 11px}
+.spk.live,.spk.live:hover{opacity:1;color:#f3d88a;border-color:var(--gold);background:#d4af5a2e;box-shadow:0 0 10px #d4af5a88;animation:spkpulse 1.3s ease-in-out infinite}
+@keyframes spkpulse{50%{box-shadow:0 0 2px #d4af5a44}}
+@media (prefers-reduced-motion:reduce){.spk.live{animation:none}}
+.nospeech .spk{opacity:.4}
+.vwline{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.vwline .spk{margin:8px 0 0 6px}
+.util{justify-content:center;margin:0 0 14px;padding:8px 10px;border:1px solid #4a3c20;border-radius:4px;background:#120f0a}
+.util .mut{font-size:14px}
+#spkNote{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,520px);z-index:12;padding:10px 16px;background:#17120a;border:1px solid var(--gold);border-radius:3px;color:#f3d88a;font-size:15px;text-align:center;box-shadow:0 0 22px #000c,0 0 14px #d4af5a33}
+</style></head><body>
+<header>
+<h1>The Weathered Word-Hoard</h1>
+<p>A tome of the olde speech, wherein each word is kept, its root laid bare, and its sorrow weighed.</p>
+<nav><button class="on" data-t="hoard">Word-Hoard</button><button data-t="turn">Turning of Tongues</button><button data-t="laws">The Three Laws</button></nav>
+</header>
+<main>
+<section id="hoard">
+<div class="bar util" role="toolbar" aria-label="Hoard utilities">
+<button id="xj" title="Download pseudo-archaic-lexicon.json">Export JSON</button>
+<button id="xc" title="Download pseudo-archaic-lexicon.csv">Export CSV</button>
+<button id="ui">Bring Words In (Import)</button>
+<button id="ua">Add a Word</button>
+<span id="ust" class="mut" role="status"></span>
+</div>
+<details id="votd" class="votd" open>
+<summary><span class="vtitle">Solemn Word of the Day</span><span class="peek" id="votdPeek"></span><span class="chev" aria-hidden="true">▸</span></summary>
+<div class="vbody" id="votdBody"></div>
+</details>
+<input id="q" placeholder="Seek thou a word, a meaning, or a root…">
+<div id="cats"></div>
+<div id="cnt" class="mut"></div>
+<div id="grid"></div>
+<details id="addbox"><summary>Add a Word unto the Hoard</summary>
+<input id="fw" placeholder="Word (e.g. gloamfall)"><input id="fi" placeholder="Pronunciation /…/">
+<select id="fp"><option>Noun</option><option>ME Adj</option><option>Verb</option><option>Pronoun</option><option>Prep</option><option>Adv</option><option>Interj</option></select>
+<select id="fc"></select>
+<input id="fm" placeholder="Meaning in modern speech"><input id="fo" placeholder="Root or lineage"><input id="fe" placeholder="Example in the register">
+<div class="bar"><button id="add">Write it in the Hoard</button></div>
+</details>
+<div class="bar"><button id="exp">Bear the Hoard Forth (Export)</button><button id="imp">Bring Words In (Import)</button><input type="file" id="file" accept=".json" hidden><span id="st" class="mut"></span></div>
+</section>
+
+<section id="turn" hidden>
+<h2>The Turning of Tongues</h2>
+<p class="mut">Set down plain modern speech, up to three paragraphs, and let it be turned into the olde register.</p>
+<textarea id="tin" placeholder="Write here thy plain modern words…"></textarea>
+<div class="bar"><button id="go">Turn the Tongue</button><button id="ld">Load 3 Test Paragraphs</button><button id="clr">Clear</button></div>
+<h3>The Turned Speech <button class="spk lbl" data-sp="tr" title="Speak / Hearken" aria-label="Hearken to the turned speech">🔊 Hearken</button></h3>
+<div id="tout" class="tout"></div>
+<h3>The Three-Layer Gloss</h3>
+<div class="leg"><span class="l1">Layer 1 · Noun / Adjective</span><span class="l2">Layer 2 · Verb</span><span class="l3">Layer 3 · Pronoun / Preposition / Marker</span></div>
+<p class="mut">Touch a word that is writ in the Hoard to open its full card.</p>
+<div id="gloss"></div>
+</section>
+
+<section id="laws" hidden>
+<h2>The Three Laws</h2>
+<blockquote>"The brighteste light oft came with thy unlikeness and thy wrack. Deaf art thou, unheard of at dawning, wide shut still at night. Sunwarmth of a heavenly forlorn, dream of the fallen, flock together, ye birds of a feather. Do its folly again; yet in the ways of wild things it is wholly of the flesh and beareth no heartfelt meaning. Thou and I, full well, are not alike. Thou to thy wilderness, and I to mine own stead; sunder day by day, unto the end of days."</blockquote>
+<div class="rule l1"><b>First Law · Nouns &amp; Adjectives.</b> Middle English words and spellings: brighteste, wrack, stead, forlorn, verray, fel, full well. Superlatives end in -este, comparatives in -ere. Compounds are closed and Germanic: sunwarmth, unlikeness. A lone adjective may follow its noun: waters deep. No modern idioms.</div>
+<div class="rule l2"><b>Second Law · Verbs.</b> Plain modern verbs carry the deed (came, sunder, wend). Early Modern forms lend solemn weight: art, hast, wilt, hath, beareth. No do-support in denial: beareth no meaning.</div>
+<div class="rule l3"><b>Third Law · Cadence.</b> Invert for weight: Deaf art thou. Use thou, thy, thine, mine own, ye, unto, lo. Balance clauses with semicolons. Speak oaths, prophecies and heavy declarations in three parts.</div>
+</section>
+</main>
+
+<div id="modal" hidden><div class="mbox"><button id="mx">×</button><div id="mb"></div></div></div>
+<div id="spkNote" role="status" aria-live="polite" hidden></div>
+
+<script>
+const CATS={N:'Nature & Light',R:'Ruin & Sorrow',K:'Kinship & Truth',S:'Solemn Actions & Time'};
+const RAW=[
+["sunwarmth","/ˈsunˌwarmθ/","Noun","N","warmth of the sun","OE sunne + ME warmth","Gone is the sunwarmth; gone the hearth; gone thy name."],
+["dawning","/ˈdauniŋg/","Noun","N","daybreak","ME dawening < OE dagian","Unheard art thou at dawning; unseen at noon; unmourned at night."],
+["wilderness","/ˈwildərnes/","Noun","N","untamed land","OE wildēor + -ness","Wide is the wilderness; wild its ways; lost art thou therein."],
+["brighteste","/ˈbrixtəstə/","ME Adj","N","brightest","OE beorht + ME -este","Brighteste was the star; brighteste the wrack it left."],
+["gloaming","/ˈgloːmiŋg/","Noun","N","evening twilight","OE glōmung","At gloaming ye flock together; at dawning ye sunder."],
+["morrow","/ˈmɔrwə/","Noun","N","the next day","ME morwe < OE morgen","No morrow cometh; no dawning; no end of nights."],
+["eventide","/ˈeːvəntiːd/","Noun","N","evening","OE ǣfentīd","At eventide the birds fly home; deaf art thou, and stay."],
+["starlight","/ˈstarlixt/","Noun","N","light of the stars","OE steorra + lēoht","Cold is the starlight on thy stead; on thy kin; on thy grave."],
+["wold","/wɔːld/","Noun","N","open upland","OE wald","Over the wold thou wendest, and no voice heareth thee."],
+["mere","/ˈmeːrə/","Noun","N","still lake","OE mere","Still lay the mere; stiller lay thy thought beneath."],
+["rime","/riːm/","Noun","N","hoarfrost","OE hrīm","Rime on the heath; rime on the wold; rime on thy brow."],
+["gleam","/gleːm/","Noun","N","faint flash of light","OE glǣm","A gleam came and went; yet full well I knew it was not thine."],
+["heath","/hɛːθ/","Noun","N","open moorland","OE hǣþ","Wide heath and wold lie bare; no kin of thine dwelleth there."],
+["wrack","/wrak/","Noun","R","ruin, wreckage","OE wræc + ME wrak","Thy word is wrack; thy deed is wrack; thy name is wrack."],
+["forlorn","/fɔrˈlɔrn/","ME Adj","R","lost, abandoned","OE for- + lēosan","Forlorn art thou; forlorn the birds; forlorn the hour."],
+["sunder","/ˈsundər/","Verb","R","to sever, part","OE sundrian","We sunder at the ford; at the stead; at the grave."],
+["bale","/ˈbaːlə/","Noun","R","evil, woe","OE bealu","Bale hast thou brought; bale hast thou borne; bale shalt thou leave."],
+["wanhope","/ˈwanhɔːpə/","Noun","R","despair","OE wan- + hopa","Wanhope fell upon the wold, and none was left to bear it."],
+["woe","/woː/","Noun","R","grief","OE wā","Woe is the dawning; woe the noon; woe the night."],
+["bewail","/biˈwail/","Verb","R","to lament","ME be- + wailen","Bewail me not, ye birds; bewail thy wrack."],
+["dole","/dɔːl/","Noun","R","grief, lament","ME dol < OF doel","Thy dole is great; thy dole is long; thy dole is mine."],
+["rue","/rɛuə/","Verb","R","to regret","OE hrēowan","Thou wilt rue the day; I rue it now."],
+["sorrow","/ˈsɔrwə/","Noun","R","deep sadness","OE sorg > ME sorwe","Sorrow sat on the heath; on the wold; beside thee."],
+["forsake","/fɔrˈsaːkə/","Verb","R","to abandon","OE for- + sacan","Forsake not thy stead; forsake not thy kin; forsake not thy troth."],
+["bereft","/biˈrɛft/","ME Adj","R","robbed, deprived","OE be- + rēafian","Bereft of sunwarmth, bereft of kin, bereft of name."],
+["mourn","/muːrn/","Verb","R","to grieve","OE murnan","Mourn thou, and I shall mourn; yet not together."],
+["unlikeness","/unˈliːkness/","Noun","K","difference","un- + OE gelīc + -ness","Great is our unlikeness, and full well I know it."],
+["verray","/ˈvɛrai/","ME Adj","K","true, genuine","AN verrai, ME c.1300","Verray is my word; verray my sorrow; verray my oath."],
+["stead","/stɛːd/","Noun","K","place, dwelling","OE stede","Mine own stead is mine; thy stead is far."],
+["kindred","/ˈkindrəd/","Noun","K","family, kin","OE cynn + -rǣden","No kindred hast thou; no stead; no morrow."],
+["troth","/trɔuθ/","Noun","K","pledged faith","OE trēowþ","Thy troth was wrack ere the dawning."],
+["sooth","/soːθ/","Noun","K","truth","OE sōþ","Sooth I speak: thou art not as I."],
+["leal","/leːl/","ME Adj","K","loyal","ME leel < OF leial","Leal am I; leal art thou not."],
+["heartfelt","/ˈhartfelt/","ME Adj","K","sincere","heart + felt","No heartfelt word cometh from thee; no heartfelt deed."],
+["thou","/θuː/","Pronoun","K","you (singular)","OE þū","Thou art the wind; I am the wold."],
+["ye","/jeː/","Pronoun","K","you (plural)","OE gē","Hearken, ye birds; ye know not whom ye mourn."],
+["fel","/fɛl/","ME Adj","K","cruel, fierce","ME fel < OF","Fel is the wind; fel the frost; fel the hour."],
+["sib","/sib/","Noun","K","kin","OE sibb","Sib to the wolf art thou, and not to me."],
+["beareth","/ˈbɛːrəθ/","Verb (3sg)","S","bears","OE beran + -eth","The flesh beareth no memory; no vow; no light."],
+["art","/art/","Verb (2sg)","S","are","OE eart","Deaf art thou; blind art thou; lost art thou."],
+["hath","/haθ/","Verb (3sg)","S","has","ME hath","The day hath gone; the night hath come; no dawning hath followed."],
+["oft","/ɔft/","Adv","S","often","OE oft","Oft came the light with thy wrack; oft came the dark with thy name."],
+["unto","/ˈuntuː/","Prep","S","to, until","ME und + to","Unto the wold, unto the mere, unto the dark I go."],
+["ere","/ɛːr/","Prep","S","before","OE ǣr","Ere the dawning we sundered; ere the gloaming we forgot."],
+["wend","/wɛnd/","Verb","S","to go","OE wendan","Thou wendest to thy wilderness; I wend unto mine own stead."],
+["abide","/aˈbiːd/","Verb","S","to remain","OE ābīdan","Abide with the wold; with the rime; not with me."],
+["hearken","/ˈhɛrkən/","Verb","S","to listen","OE heorcnian","Hearken, ye birds; hearken, ye winds; hearken, ye dead."],
+["evermore","/ˈɛvərmɔːr/","Adv","S","forever","ME ever + more","Evermore shall I walk; evermore alone; evermore unheard."],
+["yore","/jɔːr/","Adv","S","long ago","OE geāra","Of yore thy name was sunwarmth; now it is wrack."],
+["wholly","/ˈhoːlli/","Adv","S","entirely","ME hole + -ly","Wholly of the flesh; wholly of the dust; wholly mine."]
+];
+const DEF=RAW.map(r=>({word:r[0],ipa:r[1],pos:r[2],category:CATS[r[3]],meaning:r[4],origin:r[5],example:r[6]}));
+const KEY='wc_lexicon_v1';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length)return s}catch(e){}return DEF.slice()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(LEX))}catch(e){}}
+let LEX=load(),cat='All';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=s=>$('st').textContent=s;
+
+const card=(e,m)=>`<article class="card"><h3>${esc(e.word)}</h3>${e.custom&&!m?`<button class="del" data-d="${esc(e.word)}" title="Remove">×</button>`:''}<div class="ipa">${esc(e.ipa||'')}<button class="spk" data-sp="entry" data-w="${esc(e.word)}" title="Speak / Hearken" aria-label="Hearken to ${esc(e.word)}">🔊</button></div><div class="tags"><span>${esc(e.pos)}</span><span>${esc(e.category)}</span></div><p>${esc(e.meaning)}</p><small>${esc(e.origin||'')}</small><em>${esc(e.example||'')}</em></article>`;
+function lexRender(){
+ const q=$('q').value.trim().toLowerCase();
+ $('cats').innerHTML=['All',...Object.values(CATS)].map(c=>`<button data-c="${esc(c)}" class="${c==cat?'on':''}">${esc(c)}</button>`).join('');
+ const r=LEX.filter(e=>(cat=='All'||e.category==cat)&&(!q||[e.word,e.meaning,e.origin].join(' ').toLowerCase().includes(q)));
+ $('cnt').textContent=r.length+' of '+LEX.length+' words found in the Hoard';
+ $('grid').innerHTML=r.map(e=>card(e)).join('')||'<p class="mut">Naught is found; seek thou again.</p>';
+}
+$('q').oninput=lexRender;
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;lexRender()}};
+$('grid').onclick=e=>{const b=e.target.closest('.del');if(b){LEX=LEX.filter(x=>x.word!==b.dataset.d);save();lexRender()}};
+$('fc').innerHTML=Object.values(CATS).map(c=>`<option>${esc(c)}</option>`).join('');
+$('add').onclick=()=>{
+ const w=$('fw').value.trim(),m=$('fm').value.trim();
+ if(!w||!m){say('A word and its meaning are both required.');return}
+ const x={word:w,ipa:$('fi').value.trim(),pos:$('fp').value,category:$('fc').value,meaning:m,origin:$('fo').value.trim(),example:$('fe').value.trim(),custom:true};
+ const i=LEX.findIndex(l=>l.word.toLowerCase()===w.toLowerCase());
+ i<0?LEX.push(x):LEX[i]=x;
+ save();lexRender();say('"'+w+'" is writ in the Hoard.');
+ ['fw','fi','fo','fm','fe'].forEach(k=>$(k).value='');
+};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LEX,null,2)],{type:'application/json'}));a.download='weathered-lexicon.json';a.click();say('The Hoard is borne forth.')};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;let n=0;
+  a.forEach(o=>{if(o&&o.word&&o.meaning){
+   const x={word:String(o.word).trim(),ipa:o.ipa||'',pos:o.pos||'Noun',category:o.category||CATS.N,meaning:o.meaning,origin:o.origin||'',example:o.example||'',custom:!!o.custom||!DEF.some(d=>d.word===o.word)};
+   const i=LEX.findIndex(l=>l.word.toLowerCase()===x.word.toLowerCase());
+   i<0?LEX.push(x):LEX[i]=x;n++}});
+  save();lexRender();say(n+' words received into the Hoard.');
+ }catch(_){say('This scroll cannot be read.')}e.target.value=''};
+ r.readAsText(f);
+};
+
+function openW(e){$('mb').innerHTML=card(e,1).replace('class="card"','class="card big"');$('modal').hidden=false}
+$('modal').onclick=e=>{if(e.target.id==='modal'||e.target.id==='mx')$('modal').hidden=true};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ ['hoard','turn','laws'].forEach(id=>$(id).hidden=id!==b.dataset.t);
+});
+
+/* ===== Translator ===== */
+const M={};
+('you=thou|your=thy|yours=thine|yourself=thyself|you are=thou art|you were=thou wert|you have=thou hast|you will=thou wilt|you do=thou dost|you can=thou canst|you shall=thou shalt|you go=thou wendest|you know=thou knowest|my own=mine own|true=verray|real=verray|truth=sooth|truly=in sooth|deadly=fel|fierce=fel|cruel=fel|ruin=wrack|ruins=wrack|destruction=wrack|wreckage=wrack|home=stead|place=stead|toward=unto|towards=unto|until=unto|sunlight=sunwarmth|warmth of the sun=sunwarmth|dawn=dawning|sunrise=dawning|daybreak=dawning|evening=eventide|dusk=gloaming|twilight=gloaming|tomorrow=morrow|often=oft|before=ere|forever=evermore|long ago=yore|sadness=sorrow|grief=woe|despair=wanhope|hopelessness=wanhope|lost=forlorn|abandoned=forlorn|separate=sunder|part=sunder|split=sunder|abandon=forsake|listen=hearken|go=wend|wander=wend|travel=wend|stay=abide|remain=abide|meadow=heath|moor=heath|hills=wold|hill=wold|lake=mere|pond=mere|frost=rime|family=kindred|promise=troth|oath=troth|pledge=troth|loyal=leal|faithful=leal|evil=bale|harm=bale|regret=rue|lament=bewail|deprived=bereft|robbed=bereft|sincere=heartfelt|entirely=wholly|completely=wholly|difference=unlikeness|behold=lo|but=yet|because=for|very=full|yes=yea|people=folk|glimmer=gleam|grieve=mourn|will=shall|has=hath|bears=beareth|carries=beareth|holds=holdeth|gives=giveth|comes=cometh|goes=wendeth|makes=maketh|says=saith|does=doth|knows=knoweth|hears=heareth|breaks=breaketh|finds=findeth|takes=taketh|keeps=keepeth').split('|').forEach(s=>{const[a,b]=s.split('=');M[a]=b});
+const L3=new Set('thou thy thine thee thyself ye unto lo ere yea nay mine of the a an and in on at with by for from i we he she it they my his her our their me us him them this that these those who whom as nor or yet but if so than upon not no to into'.split(' '));
+const V2=/^(is|was|were|be|been|am|are|art|hast|wilt|wert|dost|canst|shalt|knowest|wendest|shall|will|would|can|could|should|must|may|might|have|has|had|do|did|does|came|come|go|went|gone|see|saw|know|knew|bring|brought|fall|fell|stand|stood|walk|speak|spoke|say|said|keep|kept|take|took|find|found|leave|left|break|broke|swear|swore|bear|hold|held|give|gave|run|ran|rise|rose|dwell|dwelt|sit|sat|lie|lay|let|make|made|get|got|want|need|love|hate)$/;
+const SUP=/^(bright|dark|cold|deep|wide|long|old|fair|high|dear|wild|strong|great|soft|bare)(est|er)$/;
+const DT=/^(the|a|an|my|your|thy|our|his|her|their|each|every|mine|this|that|thou|these|those|its)$/i;
+const NOINV=/^(a|an|the|not|my|your|no|in|on|at|going|very|so|too|as)$/i;
+const TAG={1:'Layer 1 · Noun/Adj',2:'Layer 2 · Verb',3:'Layer 3 · Liturgical'};
+function lay(w,ix){
+ const e=ix[w];
+ if(e)return /verb/i.test(e.pos)?2:/pron|prep|adv|conj|interj/i.test(e.pos)?3:1;
+ if(L3.has(w))return 3;
+ if(V2.test(w)||(w.length>4&&/(eth|ed|ing)$/.test(w)))return 2;
+ return 1;
+}
+function tr(text){
+ const ix={};LEX.forEach(e=>ix[e.word.toLowerCase()]=e);
+ const ps=text.split(/\n+/).map(s=>s.trim()).filter(Boolean).slice(0,3);
+ const w=x=>/^[A-Za-z']+$/.test(x);
+ return ps.map((p,pi)=>{
+  let t=p.match(/[A-Za-z']+|[^\sA-Za-z']/g)||[];
+  const a=[];
+  for(let i=0;i<t.length;i++){
+   if(t[i]===','&&/^(and|but)$/i.test(t[i+1]||'')){a.push(';');if(/^and$/i.test(t[i+1]))i++}
+   else a.push(t[i]);
+  }
+  t=a;
+  const out=[];
+  const add=(r,s,up)=>{if(up)r=r[0].toUpperCase()+r.slice(1);out.push({r,s,l:lay(r.toLowerCase(),ix)})};
+  for(let i=0;i<t.length;i++){
+   const x=t[i],lx=x.toLowerCase();
+   if(!w(x)){out.push({p:x});continue}
+   const up=x[0]!==x[0].toLowerCase()&&x!=='I';
+   if(lx==='you'&&(i==0||/[.!?;]/.test(t[i-1]))&&t[i+1]&&t[i+1].toLowerCase()==='are'&&t[i+2]&&w(t[i+2])&&!/ing$/i.test(t[i+2])&&!NOINV.test(t[i+2])){
+    const adj=t[i+2];
+    add(M[adj.toLowerCase()]||adj,adj,up);add('art','are');add('thou','you');i+=2;continue;
+   }
+   let hit=null;
+   for(let n=4;n>0&&!hit;n--){
+    const ws=[];let j=i;
+    while(ws.length<n&&j<t.length&&w(t[j])){ws.push(t[j].toLowerCase());j++}
+    if(ws.length==n&&M[ws.join(' ')])hit=[n,ws];
+   }
+   if(hit){
+    const src=t.slice(i,i+hit[0]),r=M[hit[1].join(' ')].split(' ');
+    r.forEach((q,k)=>add(q,r.length==src.length?src[k]:src.join(' '),k==0&&up));
+    i+=hit[0]-1;continue;
+   }
+   if(lx==='to'&&t[i+1]&&DT.test(t[i+1])){add('unto',x,up);continue}
+   if(SUP.test(lx)){add(lx+'e',x,up);continue}
+   add(x,x,false);
+  }
+  return out;
+ });
+}
+function turn(){
+ const res=tr($('tin').value);
+ if(!res.length){$('tout').innerHTML='<p class="mut">Set down some words first.</p>';$('gloss').innerHTML='';return}
+ $('tout').innerHTML=res.map(o=>'<p>'+esc(o.map(x=>x.p||x.r).join(' ').replace(/ ([,.;:!?])/g,'$1'))+'</p>').join('');
+ const has=new Set(LEX.map(e=>e.word.toLowerCase()));
+ $('gloss').innerHTML=res.map(o=>'<div class="gp">'+o.filter(x=>!x.p).map(x=>{
+  const k=x.r.toLowerCase(),lx=has.has(k);
+  return `<div class="gc l${x.l}${lx?' lx':''}" data-w="${esc(k)}"><b>${esc(x.r)}</b><i>${esc(x.s.toLowerCase()===k?'unchanged':x.s)}</i><u>${TAG[x.l]}</u></div>`;
+ }).join('')+'</div>').join('');
+}
+$('go').onclick=turn;
+$('clr').onclick=()=>{$('tin').value='';$('tout').innerHTML='';$('gloss').innerHTML=''};
+$('ld').onclick=()=>{
+ $('tin').value="The brightest light came with your sorrow. At dawn the sunlight is warm, but the night is cold, and you are lost.\n\nWe are not alike. You go to your wilderness, and I go to my own home. We part day by day, and the road is long and wild.\n\nI swear by this true oath that I will keep my promise. Whoever breaks it will find ruin and sorrow, and the deadly frost will take his name.";
+ turn();
+};
+$('gloss').onclick=e=>{
+ const c=e.target.closest('.lx');
+ if(c){const x=LEX.find(l=>l.word.toLowerCase()===c.dataset.w);if(x)openW(x)}
+};
+
+/* ===== Solemn Word of the Day ===== */
+const VKEY='wc_votd_open_v1';
+let vCur=null,vBag=[];
+const vGcd=(a,b)=>b?vGcd(b,a%b):a;
+function vToday(){
+ const d=new Date(),n=DEF.length;
+ const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+ let s=7;while(vGcd(s,n)!==1)s++;
+ return DEF[(day*s)%n];
+}
+const vDate=()=>new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function vShow(e,drawn){
+ vCur=e;
+ const x=LEX.find(l=>l.word===e.word)||e,k=x.word.toLowerCase(),ix={};
+ LEX.forEach(l=>ix[l.word.toLowerCase()]=l);
+ const ex=String(x.example||'').trim();
+ const sent=ex?(ex.match(/[\p{L}'’]+|[^\p{L}'’]+/gu)||[]).map(t=>/\p{L}/u.test(t)?`<span class="vl${lay(t.toLowerCase(),ix)}${t.toLowerCase()===k?' vk':''}">${esc(t)}</span>`:esc(t)).join(''):'<span class="mut">No example is writ for this word.</span>';
+ $('votdPeek').textContent=x.word;
+ $('votdBody').innerHTML=`<div class="vin">
+<p class="vkick">${drawn?'Drawn at Random from the Hoard':esc(vDate())}</p>
+<div class="vlab">Register Spelling</div>
+<div class="vwline"><h2 class="vword">${esc(x.word)}</h2><button class="spk" data-sp="word" data-w="${esc(x.word)}" title="Speak / Hearken" aria-label="Hearken to ${esc(x.word)}">🔊</button></div>
+<div class="vdiv"><span>❦</span></div>
+<dl class="vgrid"><div><dt>IPA</dt><dd class="vipa">${esc(x.ipa||'—')}</dd></div><div><dt>Part of Speech</dt><dd>${esc(x.pos)}</dd></div><div><dt>Modern Equivalent</dt><dd>${esc(x.meaning)}</dd></div></dl>
+<p class="vlin">${esc(x.category||'')}${x.origin?' &nbsp;·&nbsp; Lineage: '+esc(x.origin):''}</p>
+<div class="vlab vexl">Three-Layer Example Sentence<button class="spk lbl" data-sp="sent" data-w="${esc(x.word)}" title="Speak / Hearken" aria-label="Hearken to the example sentence">🔊 Hearken</button></div>
+<div class="vex">${sent}</div>
+<div class="leg"><span class="l1">Layer 1 · Noun / Adjective</span><span class="l2">Layer 2 · Verb</span><span class="l3">Layer 3 · Pronoun / Preposition / Marker</span></div>
+<div class="bar vact"><button data-a="draw">Draw Another Word</button><button data-a="test">Test in Translator</button><button data-a="today"${drawn?'':' hidden'}>Return to Today’s Word</button></div>
+</div>`;
+}
+function vDraw(){
+ vBag=vBag.filter(i=>DEF[i].word!==vCur.word);
+ if(!vBag.length)vBag=DEF.map((_,i)=>i).filter(i=>DEF[i].word!==vCur.word);
+ const j=Math.floor(Math.random()*vBag.length);
+ vShow(DEF[vBag.splice(j,1)[0]],true);
+}
+function vTest(){
+ if(!vCur)return;
+ const x=LEX.find(l=>l.word===vCur.word)||vCur;
+ const txt=String(x.example||'').trim()||x.word;
+ document.querySelector('nav button[data-t="turn"]').click();
+ $('tin').value=txt;
+ turn();
+ const k=x.word.toLowerCase();
+ document.querySelectorAll('#gloss .gc').forEach(c=>c.classList.toggle('flare',c.dataset.w===k));
+ $('turn').scrollIntoView({behavior:'smooth',block:'start'});
+}
+try{if(localStorage.getItem(VKEY)==='0')$('votd').open=false}catch(e){}
+$('votd').addEventListener('toggle',()=>{try{localStorage.setItem(VKEY,$('votd').open?'1':'0')}catch(e){}});
+$('votd').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const a=b.dataset.a;
+ if(a==='draw')vDraw();
+ else if(a==='today')vShow(vToday(),false);
+ else if(a==='test')vTest();
+});
+vShow(vToday(),false);
+
+lexRender();
+
+/* ===== Solemn Audio Pronunciation (Web Speech API) ===== */
+const SP={ok:false,voice:null,tok:0,live:null,timer:0,nt:0,started:false};
+try{SP.ok=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance)}catch(e){SP.ok=false}
+if(!SP.ok)document.documentElement.classList.add('nospeech');
+const NOSPEECH='Thy browser cannot give voice to the Hoard, for speech synthesis is not supported here. Try a recent Chrome, Edge, Safari or Firefox.';
+function note(m){const n=$('spkNote');n.textContent=m;n.hidden=false;clearTimeout(SP.nt);SP.nt=setTimeout(()=>{n.hidden=true},5200)}
+function pickVoice(){
+ if(!SP.ok)return null;
+ let vs=[];try{vs=window.speechSynthesis.getVoices()||[]}catch(e){}
+ let best=null,bs=0;
+ vs.forEach(v=>{
+  const l=String(v.lang||'').replace('_','-').toLowerCase();
+  let s=0;
+  if(l==='en-gb')s=100;else if(/^en-(ie|au|nz|za)/.test(l))s=60;else if(l.indexOf('en')===0)s=40;
+  if(!s)return;
+  const n=String(v.name||'');
+  if(/daniel|george|arthur|oliver|ryan|google uk english male/i.test(n))s+=20;
+  else if(/serena|hazel|kate|libby|sonia|google uk english female/i.test(n))s+=10;
+  if(s>bs){bs=s;best=v}
+ });
+ SP.voice=best;return best;
+}
+function stopSpeech(){
+ SP.tok++;clearTimeout(SP.timer);
+ if(SP.live){SP.live.classList.remove('live');SP.live=null}
+ try{if(SP.ok)window.speechSynthesis.cancel()}catch(e){}
+}
+const chunks=t=>String(t||'').replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]*/g)||[];
+function speak(parts,btn,empty){
+ if(!SP.ok){note(NOSPEECH);return}
+ if(btn&&btn===SP.live){stopSpeech();return}
+ const list=(parts||[]).map(s=>String(s||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+ const ss=window.speechSynthesis;
+ let busy=false;try{busy=!!(ss.speaking||ss.pending||ss.paused)}catch(e){}
+ stopSpeech();
+ if(!list.length){note(empty||'Naught is there to speak.');return}
+ const tok=SP.tok,v=SP.voice||pickVoice();
+ SP.started=false;
+ if(btn){btn.classList.add('live');SP.live=btn}
+ const done=()=>{if(tok!==SP.tok)return;clearTimeout(SP.timer);if(SP.live){SP.live.classList.remove('live');SP.live=null}};
+ const go=()=>{
+  if(tok!==SP.tok)return;
+  try{
+   try{if(ss.paused)ss.resume()}catch(_){}
+   list.forEach((t,i)=>{
+    const u=new SpeechSynthesisUtterance(t);
+    u.rate=0.85;u.pitch=0.92;u.volume=1;
+    u.lang=v&&v.lang?v.lang:'en-GB';
+    if(v)u.voice=v;
+    if(i===0)u.onstart=()=>{if(tok===SP.tok)SP.started=true};
+    if(i===list.length-1)u.onend=done;
+    u.onerror=ev=>{
+     if(tok!==SP.tok)return;
+     if(ev&&(ev.error==='interrupted'||ev.error==='canceled'))return;
+     done();note('The voice faltered; the words could not be spoken.');
+    };
+    ss.speak(u);
+   });
+   SP.timer=setTimeout(()=>{
+    if(tok===SP.tok&&!SP.started&&!ss.speaking){done();note('No voice answered; thy device may have no speech voice installed.')}
+   },3500);
+  }catch(err){done();note(NOSPEECH)}
+ };
+ if(busy)setTimeout(go,60);else go();
+}
+if(SP.ok){
+ pickVoice();
+ try{window.speechSynthesis.addEventListener('voiceschanged',pickVoice)}
+ catch(e){try{window.speechSynthesis.onvoiceschanged=pickVoice}catch(_){}}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.spk[data-sp]');if(!b)return;
+ e.preventDefault();
+ const k=b.dataset.sp,w=String(b.dataset.w||'').toLowerCase();
+ const ent=w?(LEX.find(l=>l.word.toLowerCase()===w)||DEF.find(d=>d.word.toLowerCase()===w)):null;
+ let parts=[],empty='';
+ if(k==='word'&&ent)parts=[ent.word];
+ else if(k==='sent'&&ent)parts=chunks(ent.example);
+ else if(k==='entry'&&ent)parts=[ent.word].concat(chunks(ent.example));
+ else if(k==='tr'){
+  [].slice.call(document.querySelectorAll('#tout p:not(.mut)')).forEach(p=>{chunks(p.textContent).forEach(c=>parts.push(c))});
+  empty='Set down thy words and turn the tongue first.';
+ }
+ speak(parts,b,empty);
+});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',stopSpeech));
+$('go').addEventListener('click',stopSpeech);
+$('clr').addEventListener('click',stopSpeech);
+window.addEventListener('pagehide',stopSpeech);
+
+/* ===== Complete Lexicon Backup (Export JSON & Export CSV) ===== */
+const XNAME='pseudo-archaic-lexicon';
+const EMB=new Set(DEF.map(d=>d.word.toLowerCase()));
+const usay=s=>{$('ust').textContent=s;$('st').textContent=s};
+function allWords(){
+ const m=new Map();
+ const put=o=>{
+  if(!o||!o.word||!o.meaning)return;
+  const w=String(o.word).trim();if(!w)return;
+  m.set(w.toLowerCase(),{word:w,ipa:o.ipa||'',pos:o.pos||'Noun',category:o.category||CATS.N,meaning:String(o.meaning),origin:o.origin||'',example:o.example||'',custom:!!o.custom||!EMB.has(w.toLowerCase())});
+ };
+ DEF.forEach(put);
+ try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))s.forEach(put)}catch(e){}
+ LEX.forEach(put);
+ return Array.from(m.values());
+}
+const csvCell=v=>{const s=v==null?'':String(v);return /[",\r\n]|^\s|\s$/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+function toCSV(list){
+ const cols=['word','ipa','pos','category','meaning','origin','example','custom'];
+ const rows=[cols.join(',')].concat(list.map(o=>cols.map(c=>csvCell(c==='custom'?(o.custom?'true':'false'):o[c])).join(',')));
+ return '\uFEFF'+rows.join('\r\n')+'\r\n';
+ }
+function dl(name,text,type){
+ const url=URL.createObjectURL(new Blob([text],{type:type}));
+ const a=document.createElement('a');
+ a.href=url;a.download=name;a.style.display='none';
+ document.body.appendChild(a);a.click();
+ setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},1000);
+}
+function report(list,name){
+ const c=list.filter(o=>!EMB.has(o.word.toLowerCase())).length;
+ usay(list.length+' words borne forth ('+(list.length-c)+' embedded, '+c+' custom) as '+name+'.');
+}
+$('xj').onclick=()=>{
+ try{
+  const l=allWords(),n=XNAME+'.json';
+  dl(n,JSON.stringify(l,null,2),'application/json;charset=utf-8');
+  report(l,n);
+ }catch(e){usay('The Hoard could not be borne forth.')}
+};
+$('xc').onclick=()=>{
+ try{
+  const l=allWords(),n=XNAME+'.csv';
+  dl(n,toCSV(l),'text/csv;charset=utf-8');
+  report(l,n);
+ }catch(e){usay('The Hoard could not be borne forth.')}
+};
+$('ui').onclick=()=>$('file').click();
+$('ua').onclick=()=>{
+ const d=$('addbox');d.open=true;
+ d.scrollIntoView({behavior:'smooth',block:'center'});
+ setTimeout(()=>$('fw').focus(),250);
+};
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
+</body></html>

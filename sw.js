@@ -1,4 +1,4 @@
-const CACHE_NAME = 'word-hoard-v3';
+const CACHE_NAME = 'word-hoard-v4';
 const ASSETS = [
   './',
   './index.html',

@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.kont_anakbaik.twa",
+    "sha256_cert_fingerprints": ["D1:C2:3D:A3:20:57:1D:CB:F9:C7:A4:E3:DE:C4:7A:F8:53:87:D8:5A:C3:13:29:2D:47:0F:B2:31:73:6E:C3:81"]
+  }
+}]
